@@ -1,1 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KHAN STORE - Your Premium App Destination</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        :root {
+            --primary-blue: #1e3a8a;
+            --light-blue: #3b82f6;
+            --parrot-green: #22c55e;
+            --light-green: #86efac;
+            --dark-bg: #0f172a;
+            --light-bg: #f8fafc;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #f0f9ff 0%, #dcfce7 100%);
+            min-height: 100vh;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--light-blue) 50%, var(--parrot-green) 100%);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo i {
+            font-size: 2rem;
+            background: linear-gradient(45deg, var(--light-green), white);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--light-green);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: rgba(255,255,255,0.2);
+            border-radius: 25px;
+            padding: 0.5rem 1rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .search-bar:focus-within {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.02);
+        }
+
+        .search-bar input {
+            background: none;
+            border: none;
+            color: white;
+            outline: none;
+            width: 250px;
+            font-size: 0.95rem;
+        }
+
+        .search-bar input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .search-bar button {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 0.25rem;
+            transition: transform 0.3s ease;
+        }
+
+        .search-bar button:hover {
+            transform: scale(1.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .hero-content {
+            background: linear-gradient(135deg, var(--light-blue), var(--parrot-green));
+            border-radius: 20px;
+            padding: 3rem;
+            color: white;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: slideInLeft 0.8s ease;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: slideInLeft 1s ease;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            animation: slideInLeft 1.2s ease;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary-blue);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        /* Categories Section */
+        .categories {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .category-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--light-blue), var(--parrot-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .category-name {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* Featured Apps Section */
+        .featured-apps {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .app-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .app-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .app-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--light-blue), var(--parrot-green));
+        }
+
+        .app-info {
+            padding: 1.5rem;
+        }
+
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 0.5rem;
+        }
+
+        .app-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .app-badge {
+            background: linear-gradient(135deg, var(--light-blue), var(--parrot-green));
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .app-developer {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .app-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stars {
+            color: #fbbf24;
+        }
+
+        .rating-text {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .app-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-download {
+            flex: 1;
+            padding: 0.5rem;
+            background: linear-gradient(135deg, var(--light-blue), var(--parrot-green));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-download:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(34, 197, 94, 0.3);
+        }
+
+        .btn-wishlist {
+            padding: 0.5rem 1rem;
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-wishlist:hover {
+            border-color: var(--parrot-green);
+            color: var(--parrot-green);
+        }
+
+        /* Top Charts Section */
+        .top-charts {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .charts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .chart-section {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .chart-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+        }
+
+        .chart-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .chart-item:hover {
+            background: var(--light-bg);
+        }
+
+        .chart-rank {
+            font-size: 1.5rem;
+            font-weight: bold;
+            width: 40px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--light-blue), var(--parrot-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .chart-app-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--light-blue), var(--parrot-green));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .chart-app-info {
+            flex: 1;
+        }
+
+        .chart-app-name {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .chart-app-category {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary-blue), var(--light-blue));
+            color: white;
+            padding: 3rem 2rem 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--light-green);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--light-green);
+            transform: scale(1.1);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* Animations */
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .search-bar input {
+                width: 150px;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .app-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .charts-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Notification Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--light-blue), var(--parrot-green));
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 2000;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="#" class="logo">
+                <i class="fas fa-store"></i>
+                KHAN STORE
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#apps">Apps</a></li>
+                <li><a href="#games">Games</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#charts">Top Charts</a></li>
+            </ul>
+            <div class="search-bar">
+                <input type="text" placeholder="Search apps and games..." id="searchInput">
+                <button onclick="performSearch()">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Discover Amazing Apps</h1>
+                <p>Explore thousands of premium apps and games in one place. Your digital journey starts here.</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary" onclick="exploreApps()">
+                        <i class="fas fa-rocket"></i>
+                        Explore Now
+                    </button>
+                    <button class="btn btn-secondary" onclick="showDeveloperInfo()">
+                        <i class="fas fa-code"></i>
+                        For Developers
+                    </button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://picsum.photos/seed/khanstore/500/400" alt="Featured Apps">
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories" id="categories">
+        <h2 class="section-title">
+            <i class="fas fa-th-large"></i>
+            Browse Categories
+        </h2>
+        <div class="category-grid">
+            <div class="category-card" onclick="filterCategory('productivity')">
+                <div class="category-icon">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <div class="category-name">Productivity</div>
+            </div>
+            <div class="category-card" onclick="filterCategory('games')">
+                <div class="category-icon">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <div class="category-name">Games</div>
+            </div>
+            <div class="category-card" onclick="filterCategory('education')">
+                <div class="category-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="category-name">Education</div>
+            </div>
+            <div class="category-card" onclick="filterCategory('entertainment')">
+                <div class="category-icon">
+                    <i class="fas fa-film"></i>
+                </div>
+                <div class="category-name">Entertainment</div>
+            </div>
+            <div class="category-card" onclick="filterCategory('health')">
+                <div class="category-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <div class="category-name">Health & Fitness</div>
+            </div>
+            <div class="category-card" onclick="filterCategory('finance')">
+                <div class="category-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="category-name">Finance</div>
+            </div>
+            <div class="category-card" onclick="filterCategory('social')">
+                <div class="category-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="category-name">Social</div>
+            </div>
+            <div class="category-card" onclick="filterCategory('shopping')">
+                <div class="category-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <div class="category-name">Shopping</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Apps Section -->
+    <section class="featured-apps" id="apps">
+        <h2 class="section-title">
+            <i class="fas fa-star"></i>
+            Featured Apps
+        </h2>
+        <div class="app-grid" id="appGrid">
+            <!-- Apps will be dynamically loaded here -->
+        </div>
+    </section>
+
+    <!-- Top Charts Section -->
+    <section class="top-charts" id="charts">
+        <h2 class="section-title">
+            <i class="fas fa-trophy"></i>
+            Top Charts
+        </h2>
+        <div class="charts-container">
+            <div class="chart-section">
+                <h3 class="chart-title">Top Free Apps</h3>
+                <div id="freeAppsChart"></div>
+            </div>
+            <div class="chart-section">
+                <h3 class="chart-title">Top Paid Apps</h3>
+                <div id="paidAppsChart"></div>
+            </div>
+            <div class="chart-section">
+                <h3 class="chart-title">Top Grossing</h3>
+                <div id="grossingChart"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About KHAN STORE</h3>
+                <p>Your trusted destination for premium apps and games. Discover, download, and enjoy the best digital experiences.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Browse Apps</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Top Charts</a></li>
+                    <li><a href="#">New Releases</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Developer Portal</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p>Subscribe to get updates on new apps and exclusive offers.</p>
+                <div style="margin-top: 1rem;">
+                    <input type="email" placeholder="Your email" style="padding: 0.5rem; border-radius: 5px; border: none; width: 100%;">
+                    <button class="btn btn-primary" style="margin-top: 0.5rem; width: 100%;" onclick="subscribeNewsletter()">Subscribe</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 KHAN STORE. All rights reserved. Made with <i class="fas fa-heart" style="color: var(--light-green);"></i> for app lovers.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Sample app data
+        const apps = [
+            {
+                id: 1,
+                name: "TaskMaster Pro",
+                developer: "Khan Studios",
+                category: "Productivity",
+                rating: 4.8,
+                reviews: "12.5K",
+                price: "Free",
+                icon: "fa-tasks"
+            },
+            {
+                id: 2,
+                name: "PhotoMagic",
+                developer: "Creative Labs",
+                category: "Photography",
+                rating: 4.6,
+                reviews: "8.3K",
+                price: "$4.99",
+                icon: "fa-camera"
+            },
+            {
+                id: 3,
+                name: "Mindful Moments",
+                developer: "Wellness Inc",
+                category: "Health",
+                rating: 4.9,
+                reviews: "15.2K",
+                price: "Free",
+                icon: "fa-spa"
+            },
+            {
+                id: 4,
+                name: "CodeEditor X",
+                developer: "DevTools",
+                category: "Development",
+                rating: 4.7,
+                reviews: "6.8K",
+                price: "$9.99",
+                icon: "fa-code"
+            },
+            {
+                id: 5,
+                name: "MusicFlow",
+                developer: "AudioTech",
+                category: "Music",
+                rating: 4.5,
+                reviews: "20.1K",
+                price: "Free",
+                icon: "fa-music"
+            },
+            {
+                id: 6,
+                name: "FitLife Tracker",
+                developer: "HealthPlus",
+                category: "Fitness",
+                rating: 4.8,
+                reviews: "9.4K",
+                price: "$2.99",
+                icon: "fa-running"
+            }
+        ];
+
+        // Load featured apps
+        function loadApps() {
+            const appGrid = document.getElementById('appGrid');
+            appGrid.innerHTML = apps.map(app => `
+                <div class="app-card" onclick="viewAppDetails(${app.id})">
+                    <div class="app-image">
+                        <i class="fas ${app.icon}" style="font-size: 4rem; color: white;"></i>
+                    </div>
+                    <div class="app-info">
+                        <div class="app-header">
+                            <div class="app-title">${app.name}</div>
+                            <div class="app-badge">${app.price}</div>
+                        </div>
+                        <div class="app-developer">${app.developer}</div>
+                        <div class="app-rating">
+                            <div class="stars">
+                                ${generateStars(app.rating)}
+                            </div>
+                            <div class="rating-text">${app.rating} (${app.reviews})</div>
+                        </div>
+                        <div class="app-actions">
+                            <button class="btn-download" onclick="downloadApp(event, ${app.id})">
+                                <i class="fas fa-download"></i> Get
+                            </button>
+                            <button class="btn-wishlist" onclick="addToWishlist(event, ${app.id})">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Generate star rating
+        function generateStars(rating) {
+            const fullStars = Math.floor(rating);
+            const halfStar = rating % 1 >= 0.5 ? 1 : 0;
+            const emptyStars = 5 - fullStars - halfStar;
+            
+            let stars = '';
+            for (let i = 0; i < fullStars; i++) {
+                stars += '<i class="fas fa-star"></i>';
+            }
+            if (halfStar) {
+                stars += '<i class="fas fa-star-half-alt"></i>';
+            }
+            for (let i = 0; i < emptyStars; i++) {
+                stars += '<i class="far fa-star"></i>';
+            }
+            return stars;
+        }
+
+        // Load top charts
+        function loadCharts() {
+            const topApps = [
+                { name: "SocialConnect", category: "Social", icon: "fa-comments" },
+                { name: "GameZone Pro", category: "Games", icon: "fa-gamepad" },
+                { name: "WeatherNow", category: "Weather", icon: "fa-cloud-sun" },
+                { name: "NewsHub", category: "News", icon: "fa-newspaper" },
+                { name: "VideoStream", category: "Entertainment", icon: "fa-play-circle" }
+            ];
+
+            const charts = ['freeAppsChart', 'paidAppsChart', 'grossingChart'];
+            charts.forEach(chartId => {
+                const chartElement = document.getElementById(chartId);
+                chartElement.innerHTML = topApps.map((app, index) => `
+                    <div class="chart-item" onclick="viewAppDetails(${index + 1})">
+                        <div class="chart-rank">${index + 1}</div>
+                        <div class="chart-app-icon">
+                            <i class="fas ${app.icon}"></i>
+                        </div>
+                        <div class="chart-app-info">
+                            <div class="chart-app-name">${app.name}</div>
+                            <div class="chart-app-category">${app.category}</div>
+                        </div>
+                    </div>
+                `).join('');
+            });
+        }
+
+        // Show toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Download app
+        function downloadApp(event, appId) {
+            event.stopPropagation();
+            const app = apps.find(a => a.id === appId);
+            showToast(`Downloading ${app.name}...`);
+            
+            // Simulate download progress
+            setTimeout(() => {
+                showToast(`${app.name} downloaded successfully!`);
+            }, 2000);
+        }
+
+        // Add to wishlist
+        function addToWishlist(event, appId) {
+            event.stopPropagation();
+            const app = apps.find(a => a.id === appId);
+            const button = event.currentTarget;
+            button.innerHTML = '<i class="fas fa-heart" style="color: var(--parrot-green);"></i>';
+            showToast(`${app.name} added to wishlist!`);
+        }
+
+        // View app details
+        function viewAppDetails(appId) {
+            const app = apps.find(a => a.id === appId);
+            showToast(`Opening ${app.name} details...`);
+        }
+
+        // Search functionality
+        function performSearch() {
+            const searchTerm = document.getElementById('searchInput').value;
+            if (searchTerm) {
+                showToast(`Searching for "${searchTerm}"...`);
+                // Implement actual search logic here
+            }
+        }
+
+        // Filter by category
+        function filterCategory(category) {
+            showToast(`Filtering by ${category}...`);
+            // Implement actual filtering logic here
+        }
+
+        // Explore apps
+        function exploreApps() {
+            document.getElementById('apps').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Show developer info
+        function showDeveloperInfo() {
+            showToast('Opening Developer Portal...');
+        }
+
+        // Subscribe to newsletter
+        function subscribeNewsletter() {
+            showToast('Successfully subscribed to newsletter!');
+        }
+
+        // Search on Enter key
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadApps();
+            loadCharts();
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
